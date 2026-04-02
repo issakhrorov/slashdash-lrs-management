@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: lrs_management
+      POSTGRES_USER: lrs_management
+      POSTGRES_PASSWORD: lrs_management
+    ports:
+      - "5433:5432"
+    volumes:
+      - lrs_management_pg:/var/lib/postgresql/data
+
+  management-service:
+    build: .
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/lrs_management
+      SPRING_DATASOURCE_USERNAME: lrs_management
+      SPRING_DATASOURCE_PASSWORD: lrs_management
+      UZTELECOM_BASE_URL: http://uztelecom-mock:8090
+      UZTELECOM_PROGRESS_PATH: /progress
+    ports:
+      - "8082:8082"
+    depends_on:
+      - postgres
+
+  uztelecom-mock:
+    image: mccutchen/go-httpbin:v2.15.0
+    ports:
+      - "8090:8080"
+
+volumes:
+  lrs_management_pg:

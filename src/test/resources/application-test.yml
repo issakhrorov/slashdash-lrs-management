@@ -1,0 +1,11 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+
+uztelecom:
+  base-url: http://localhost:8090
+  progress:
+    path: /progress
+
