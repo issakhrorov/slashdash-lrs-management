@@ -10,18 +10,27 @@ services:
     volumes:
       - lrs_management_pg:/var/lib/postgresql/data
 
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
   management-service:
     build: .
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/lrs_management
       SPRING_DATASOURCE_USERNAME: lrs_management
       SPRING_DATASOURCE_PASSWORD: lrs_management
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_PORT: 5672
       UZTELECOM_BASE_URL: http://uztelecom-mock:8090
       UZTELECOM_PROGRESS_PATH: /progress
     ports:
       - "8082:8082"
     depends_on:
       - postgres
+      - rabbitmq
 
   uztelecom-mock:
     image: mccutchen/go-httpbin:v2.15.0

@@ -4,10 +4,8 @@ import dev.slashdash.lrs_client.dto.enrollment.EnrollmentResultDTO
 import dev.slashdash.lrs_client.exception.CustomConflictException
 import dev.slashdash.lrs_client.exception.CustomEntryNotFoundException
 import dev.slashdash.lrs_client.exception.LoggedError
-import dev.slashdash.lrs_client.external.dto.request.EnrollmentDTO
-import dev.slashdash.lrs_client.external.dto.request.EnrollmentWithStructureDTO
 import dev.slashdash.lrs_client.external.service.CourseService
-import dev.slashdash.lrs_client.external.service.ProgressService
+import dev.slashdash.lrs_client.messaging.outbox.EnrollmentOutboxService
 import dev.slashdash.lrs_client.model.enrollment.Enrollment
 import dev.slashdash.lrs_client.repo.enrollment.EnrollmentRepo
 import dev.slashdash.lrs_client.service.user.IUserService
@@ -25,13 +23,11 @@ class EnrollmentService(
   private val enrollmentJwtService: EnrollmentJwtService,
   private val xapiCourseUtils: XapiCourseUtils,
   private val courseService: CourseService,
-  private val progressService: ProgressService
+  private val enrollmentOutboxService: EnrollmentOutboxService,
 ) : IEnrollmentService {
 
   override fun enroll(courseId: Long, userId: Long): EnrollmentResultDTO {
     courseService.findById(courseId)
-      ?: throw LoggedError(CustomEntryNotFoundException("Course $courseId not found"))
-
     val user = userService.getOrCreateById(userId)
 
     val existingEnrollment = mainRepo.findFirstByUserIdAndCourseId(user.id, courseId)
@@ -62,21 +58,21 @@ class EnrollmentService(
 
     if (existingEnrollment == null) {
       val modules = courseService.getCourseModules(courseId)
-      val request = EnrollmentWithStructureDTO(
-        enrollment.id,
-        enrollment.registrationUuid,
-        enrollment.courseId,
-        modules ?: emptyList()
+      enrollmentOutboxService.enqueueEnrollmentCreated(
+        enrollmentId = enrollment.id,
+        registrationUuid = enrollment.registrationUuid,
+        courseId = enrollment.courseId,
+        courseModules = modules ?: emptyList(),
       )
-      progressService.newEnrollment(request)
     }
 
     enrollmentJwtService.assignTokenIfMissing(enrollment)
+    val course = courseService.findById(courseId)
 
     val registrationId = enrollment.registrationUuid.toString()
     return xapiCourseUtils.getXapiCourseUrl(
       user = user,
-      courseXapiId = courseId.toString(),
+      courseXapiId = course.xapiId,
       registrationId = registrationId,
       enrollmentJwt = enrollment.jwt,
       activeModuleId = enrollment.activeModuleId,
@@ -174,4 +170,3 @@ class EnrollmentService(
   override fun countByUser(userId: Long): Int =
     mainRepo.countAllByUserIdAndActiveTrue(userId)
 }
-

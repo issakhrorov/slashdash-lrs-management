@@ -1,18 +1,19 @@
 package dev.slashdash.lrs_client.util
 
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
+import com.fasterxml.jackson.databind.ObjectMapper
 import dev.slashdash.lrs_client.dto.enrollment.EnrollmentResultDTO
 import dev.slashdash.lrs_client.dto.enrollment.UserCourseEnrollXapiInfoDTO
 import dev.slashdash.lrs_client.dto.xapi.XAPIActorDataDTO
 import dev.slashdash.lrs_client.model.user.User
-import org.springframework.beans.factory.annotation.Value
-import org.springframework.stereotype.Component
 import java.net.URLEncoder
 import java.nio.charset.StandardCharsets
+import org.springframework.beans.factory.annotation.Value
+import org.springframework.stereotype.Component
 
 @Component
 class XapiCourseUtils(
   @Value($$"${services.lrs.host}") private val lrsHost: String,
+  private val objectMapper: ObjectMapper,
 ) {
   fun getXapiCourseUrl(
     user: User,
@@ -30,7 +31,6 @@ class XapiCourseUtils(
       mbox = "mailto:${user.email ?: "user_${user.id}@placeholder.local"}"
     )
 
-    val objectMapper = jacksonObjectMapper()
     val jsonString = objectMapper.writeValueAsString(actor)
     val endpoint = "$lrsHost/xapi/"
     val auth = "Bearer $enrollmentJwt"
@@ -62,4 +62,3 @@ class XapiCourseUtils(
       .replace("+", "%20")
   }
 }
-

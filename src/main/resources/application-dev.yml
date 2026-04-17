@@ -8,6 +8,13 @@ spring:
     url: jdbc:postgresql://localhost:5432/course_import_test
     username: issakhrorov
     password: 1111
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    publisher-confirm-type: correlated
+    publisher-returns: true
   flyway:
     baseline-on-migrate: true
     baseline-version: 0
@@ -32,7 +39,6 @@ logging:
 
 # LRS
 lrs:
-  url: localhost:8083
   jwt:
     secret: change-me-in-production
     issuer: ${LRS_JWT_ISSUER:lrs-management}
@@ -45,11 +51,16 @@ services:
     name: course-import
     host: http://localhost:8081
     path: /course/api/v1/internal
-  progress:
-    name: progress-service
-    host: http://localhost:8085
-    path: /progress/api/v1/internal
   lrs:
     name: lrs-service
     host: http://localhost:8083
     path: /lrs/api/v1/internal
+
+app:
+  outbox:
+    publisher-fixed-delay-ms: 1000
+    confirm-timeout-seconds: 5
+    in-flight-timeout-seconds: 30
+    retry:
+      initial-delay-seconds: 5
+      max-delay-seconds: 300
