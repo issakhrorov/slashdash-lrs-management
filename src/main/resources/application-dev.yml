@@ -47,14 +47,15 @@ lrs:
 
 # Services
 services:
-  course-import:
-    name: course-import
-    host: http://localhost:8081
-    path: /course/api/v1/internal
   lrs:
     name: lrs-service
     host: http://localhost:8083
     path: /lrs/api/v1/internal
+
+slash:
+  articulate:
+    root:
+      folder: ./data/articulate
 
 app:
   outbox:
@@ -64,3 +65,16 @@ app:
     retry:
       initial-delay-seconds: 5
       max-delay-seconds: 300
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: management-service

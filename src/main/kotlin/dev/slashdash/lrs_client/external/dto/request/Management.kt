@@ -1,20 +1,7 @@
 package dev.slashdash.lrs_client.external.dto.request
 
+import dev.slashdash.lrs_client.model.courseStructure.CourseModule
 import java.math.BigDecimal
-import java.util.UUID
-
-data class EnrollmentDTO(
-  val id: Long,
-  val registrationUuid: UUID,
-  val courseId: Long
-)
-
-data class EnrollmentWithStructureDTO(
-  val id: Long,
-  val registrationUuid: UUID,
-  val courseId: Long,
-  val modules: List<CourseModuleDTO>
-)
 
 data class CourseModuleDTO(
   val id: Long?,
@@ -25,4 +12,19 @@ data class CourseModuleDTO(
   val blockCount: Int,
   val lessonPartsCount: Int,
   val progressPerBlock: BigDecimal,
-)
+) {
+  companion object {
+    fun fromDomain(domain: CourseModule): CourseModuleDTO {
+      return CourseModuleDTO(
+        id = domain.id,
+        xapiId = domain.xapiId,
+        title = domain.title,
+        description = domain.description,
+        moduleOrder = domain.moduleOrder,
+        blockCount = domain.blockCount,
+        lessonPartsCount = domain.lessonPartsCount,
+        progressPerBlock = domain.progressPerBlock
+      )
+    }
+  }
+}

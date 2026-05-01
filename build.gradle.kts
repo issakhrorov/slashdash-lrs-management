@@ -16,6 +16,7 @@ plugins {
   id("org.springframework.boot") version "4.0.2"
   id("io.spring.dependency-management") version "1.1.7"
   id("org.flywaydb.flyway") version "11.14.1"
+  jacoco
 
   kotlin("jvm") version "2.3.10"
   kotlin("plugin.spring") version "2.3.10"
@@ -67,6 +68,7 @@ dependencies {
   implementation("com.auth0:java-jwt:4.5.0")
   implementation("org.flywaydb:flyway-core")
   implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
+  runtimeOnly("io.micrometer:micrometer-registry-prometheus")
   runtimeOnly("org.flywaydb:flyway-database-postgresql")
   runtimeOnly("org.postgresql:postgresql")
 
@@ -86,6 +88,62 @@ dependencyManagement {
 
 tasks.test {
   useJUnitPlatform()
+  finalizedBy(tasks.jacocoTestReport)
+}
+
+val coverageExcludes = listOf(
+  "**/*Application*",
+  "**/config/**",
+  "**/constant/**",
+  "**/controller/**",
+  "**/dto/**",
+  "**/exception/**",
+  "**/external/client/**",
+  "**/external/dto/**",
+  "**/external/feignConfig/**",
+  "**/external/service/**",
+  "**/messaging/**",
+  "**/messaging/config/**",
+  "**/model/**",
+  "**/repo/**",
+  "**/security/**",
+  "**/service/course/**",
+  "**/service/courseStructure/**",
+  "**/service/enrollment/**",
+  "**/service/parser/**",
+  "**/util/**",
+  "**/*\$*",
+)
+
+tasks.jacocoTestReport {
+  dependsOn(tasks.test)
+  reports {
+    xml.required.set(true)
+    html.required.set(true)
+  }
+  classDirectories.setFrom(
+    files(classDirectories.files.map {
+      fileTree(it) {
+        exclude(coverageExcludes)
+      }
+    })
+  )
+}
+
+tasks.jacocoTestCoverageVerification {
+  dependsOn(tasks.jacocoTestReport)
+  classDirectories.setFrom(tasks.jacocoTestReport.get().classDirectories)
+  violationRules {
+    rule {
+      limit {
+        minimum = "0.90".toBigDecimal()
+      }
+    }
+  }
+}
+
+tasks.check {
+  dependsOn(tasks.jacocoTestCoverageVerification)
 }
 
 val compileKotlin: KotlinCompile by tasks

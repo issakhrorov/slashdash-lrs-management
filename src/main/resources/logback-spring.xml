@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <contextName>management-service</contextName>
+
+  <appender name="CONSOLE_JSON" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder class="ch.qos.logback.classic.encoder.JsonEncoder">
+      <withTimestamp>true</withTimestamp>
+      <withNanoseconds>true</withNanoseconds>
+      <withSequenceNumber>true</withSequenceNumber>
+      <withLevel>true</withLevel>
+      <withThreadName>true</withThreadName>
+      <withLoggerName>true</withLoggerName>
+      <withContext>true</withContext>
+      <withMarkers>true</withMarkers>
+      <withMDC>true</withMDC>
+      <withKVPList>true</withKVPList>
+      <withMessage>true</withMessage>
+      <withFormattedMessage>true</withFormattedMessage>
+      <withArguments>false</withArguments>
+      <withThrowable>true</withThrowable>
+    </encoder>
+  </appender>
+
+  <root level="INFO">
+    <appender-ref ref="CONSOLE_JSON" />
+  </root>
+</configuration>

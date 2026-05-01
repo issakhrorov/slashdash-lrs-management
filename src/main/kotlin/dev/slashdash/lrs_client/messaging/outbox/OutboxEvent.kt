@@ -9,6 +9,7 @@ import jakarta.persistence.GeneratedValue
 import jakarta.persistence.GenerationType
 import jakarta.persistence.Id
 import jakarta.persistence.Table
+import org.hibernate.annotations.UpdateTimestamp
 
 @Entity
 @Table(name = "outbox_event")
@@ -47,6 +48,10 @@ class OutboxEvent(
 
   @Column(name = "created_at", nullable = false)
   val createdAt: Instant = Instant.now(),
+
+  @UpdateTimestamp
+  @Column(name = "modified_at", nullable = false)
+  var modifiedAt: Instant = Instant.now(),
 
   @Column(name = "sent_at")
   var sentAt: Instant? = null,

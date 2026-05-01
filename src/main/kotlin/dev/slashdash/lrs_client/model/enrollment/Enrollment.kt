@@ -12,6 +12,8 @@ import jakarta.persistence.ManyToOne
 import jakarta.persistence.Table
 import jakarta.persistence.UniqueConstraint
 import jakarta.validation.constraints.NotNull
+import org.hibernate.annotations.CreationTimestamp
+import org.hibernate.annotations.UpdateTimestamp
 import java.time.OffsetDateTime
 import java.util.UUID
 
@@ -49,5 +51,12 @@ class Enrollment {
 
   @Column(name = "progress_sent_at")
   var progressSentAt: OffsetDateTime? = null
-}
 
+  @CreationTimestamp
+  @Column(name = "created_at", nullable = false)
+  var createdAt: OffsetDateTime = OffsetDateTime.now()
+
+  @UpdateTimestamp
+  @Column(name = "modified_at", nullable = false)
+  var modifiedAt: OffsetDateTime = OffsetDateTime.now()
+}

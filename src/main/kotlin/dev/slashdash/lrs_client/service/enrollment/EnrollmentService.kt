@@ -4,10 +4,12 @@ import dev.slashdash.lrs_client.dto.enrollment.EnrollmentResultDTO
 import dev.slashdash.lrs_client.exception.CustomConflictException
 import dev.slashdash.lrs_client.exception.CustomEntryNotFoundException
 import dev.slashdash.lrs_client.exception.LoggedError
-import dev.slashdash.lrs_client.external.service.CourseService
+import dev.slashdash.lrs_client.external.dto.request.CourseModuleDTO
 import dev.slashdash.lrs_client.messaging.outbox.EnrollmentOutboxService
 import dev.slashdash.lrs_client.model.enrollment.Enrollment
 import dev.slashdash.lrs_client.repo.enrollment.EnrollmentRepo
+import dev.slashdash.lrs_client.service.course.ICourseService
+import dev.slashdash.lrs_client.service.courseStructure.module.ICourseModuleService
 import dev.slashdash.lrs_client.service.user.IUserService
 import dev.slashdash.lrs_client.util.XapiCourseUtils
 import org.springframework.dao.DataIntegrityViolationException
@@ -22,12 +24,13 @@ class EnrollmentService(
   private val userService: IUserService,
   private val enrollmentJwtService: EnrollmentJwtService,
   private val xapiCourseUtils: XapiCourseUtils,
-  private val courseService: CourseService,
+  private val courseService: ICourseService,
+  private val courseModuleService: ICourseModuleService,
   private val enrollmentOutboxService: EnrollmentOutboxService,
 ) : IEnrollmentService {
 
   override fun enroll(courseId: Long, userId: Long): EnrollmentResultDTO {
-    courseService.findById(courseId)
+    courseService.getById(courseId)
     val user = userService.getOrCreateById(userId)
 
     val existingEnrollment = mainRepo.findFirstByUserIdAndCourseId(user.id, courseId)
@@ -57,17 +60,18 @@ class EnrollmentService(
     }
 
     if (existingEnrollment == null) {
-      val modules = courseService.getCourseModules(courseId)
+      val modules = courseModuleService.getAllByCourse(courseId)
+        .map { CourseModuleDTO.fromDomain(it) }
       enrollmentOutboxService.enqueueEnrollmentCreated(
         enrollmentId = enrollment.id,
         registrationUuid = enrollment.registrationUuid,
         courseId = enrollment.courseId,
-        courseModules = modules ?: emptyList(),
+        courseModules = modules,
       )
     }
 
     enrollmentJwtService.assignTokenIfMissing(enrollment)
-    val course = courseService.findById(courseId)
+    val course = courseService.getById(courseId)
 
     val registrationId = enrollment.registrationUuid.toString()
     return xapiCourseUtils.getXapiCourseUrl(
