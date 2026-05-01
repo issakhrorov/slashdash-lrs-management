@@ -142,13 +142,6 @@ enum class ActivityType(val value: String) {
   MODULE("module"),
   SECTION("section")
   ;
-
-  companion object {
-    fun fromValue(value: String): ActivityType {
-      return values().firstOrNull { it.value == value }
-        ?: throw LoggedError(CustomBadRequestException("Unknown ActivityType value: $value"))
-    }
-  }
 }
 
 data class XapiParsedInfo(

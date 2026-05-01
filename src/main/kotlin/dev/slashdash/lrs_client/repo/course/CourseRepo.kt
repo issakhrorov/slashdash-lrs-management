@@ -7,6 +7,5 @@ import org.springframework.stereotype.Repository
 @Repository
 interface CourseRepo : JpaRepository<Course, Long> {
   fun findFirstByXapiId(xapiId: String): Course?
-  fun findAllByXapiId(xapiId: String): List<Course>
 }
 

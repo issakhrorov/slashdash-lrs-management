@@ -26,25 +26,3 @@ fun CourseModule.toDTO(): CourseModuleDTO = CourseModuleDTO(
   progressPerBlock = progressPerBlock,
 )
 
-data class CourseModuleBlockDTO(
-  val id: Long?,
-  val courseId: Long,
-  val moduleId: Long?,
-  val blockOrder: Int,
-  val blockId: String?,
-  val family: String?,
-  val variant: String?,
-  val type: String?,
-)
-
-fun CourseModuleBlock.toDTO(): CourseModuleBlockDTO = CourseModuleBlockDTO(
-  id = id,
-  courseId = course.id,
-  moduleId = module.id,
-  blockOrder = blockOrder,
-  blockId = blockId,
-  family = family,
-  variant = variant,
-  type = type,
-)
-

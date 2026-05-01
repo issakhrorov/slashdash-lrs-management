@@ -13,60 +13,51 @@ import org.hibernate.annotations.UpdateTimestamp
 
 @Entity
 @Table(name = "outbox_event")
-class OutboxEvent(
+class OutboxEvent {
   @Id
   @GeneratedValue(strategy = GenerationType.SEQUENCE)
-  val id: Long? = null,
+  val id: Long? = null
 
   @Column(name = "aggregate_type")
-  val aggregateType: String? = null,
+  val aggregateType: AggregateType? = AggregateType.RABBIT_MQ
 
   @Column(name = "aggregate_id")
-  val aggregateId: String? = null,
+  val aggregateId: String? = null
 
   @Column(name = "payload_type", nullable = false)
-  val payloadType: String,
+  val payloadType: String = ""
 
   @Column(name = "exchange", nullable = false)
-  val exchange: String,
+  val exchange: String = ""
 
   @Column(name = "routing_key", nullable = false)
-  val routingKey: String,
+  val routingKey: String = ""
 
   @Column(name = "payload_json", nullable = false, columnDefinition = "TEXT")
-  val payloadJson: String,
+  val payloadJson: String = ""
 
   @Enumerated(EnumType.STRING)
   @Column(name = "status", nullable = false)
-  var status: OutboxStatus = OutboxStatus.PENDING,
+  var status: OutboxStatus = OutboxStatus.PENDING
 
   @Column(name = "attempts", nullable = false)
-  var attempts: Int = 0,
+  var attempts: Int = 0
 
   @Column(name = "next_attempt_at", nullable = false)
-  var nextAttemptAt: Instant = Instant.now(),
+  var nextAttemptAt: Instant = Instant.now()
 
   @Column(name = "created_at", nullable = false)
-  val createdAt: Instant = Instant.now(),
+  val createdAt: Instant = Instant.now()
 
   @UpdateTimestamp
   @Column(name = "modified_at", nullable = false)
-  var modifiedAt: Instant = Instant.now(),
+  var modifiedAt: Instant = Instant.now()
 
   @Column(name = "sent_at")
-  var sentAt: Instant? = null,
+  var sentAt: Instant? = null
 
   @Column(name = "last_error", columnDefinition = "TEXT")
-  var lastError: String? = null,
-) {
-  constructor() : this(
-    aggregateType = null,
-    aggregateId = null,
-    payloadType = "",
-    exchange = "",
-    routingKey = "",
-    payloadJson = "",
-  )
+  var lastError: String? = null
 }
 
 enum class OutboxStatus {
@@ -74,4 +65,9 @@ enum class OutboxStatus {
   IN_FLIGHT,
   SENT,
   FAILED,
+}
+
+enum class AggregateType {
+  RABBIT_MQ,
+  KAFKA,
 }

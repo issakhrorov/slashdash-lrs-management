@@ -15,7 +15,3 @@ data class LessonDto(
   val blockCount: Int,
   val blocks: List<BlockDto>
 )
-
-data class ParseResponse(
-  val lessons: List<LessonDto>,
-)

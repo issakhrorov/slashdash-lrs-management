@@ -7,9 +7,6 @@ import org.springframework.stereotype.Repository
 @Repository
 interface CourseModuleRepo : JpaRepository<CourseModule, Long> {
   fun findAllByCourseIdOrderByModuleOrderAsc(courseId: Long): List<CourseModule>
-  fun findAllByCourseId(courseId: Long): List<CourseModule>
-  fun findFirstByXapiId(xapiId: String): CourseModule?
-  fun findAllByXapiId(xapiId: String): List<CourseModule>
   fun deleteAllByCourseId(courseId: Long)
 }
 
