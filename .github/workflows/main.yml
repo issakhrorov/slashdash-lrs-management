@@ -1,0 +1,71 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [ 'production' ]
+  workflow_dispatch:
+
+env: 
+  IMAGE: issakhrorov/demo-infra
+  
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.getsha.outputs.shortsha }}
+    steps:  
+      - uses: actions/checkout@v4
+      
+      - name: Get short SHA
+        id: getsha
+        run: echo "shortsha=${GITHUB_SHA::7}" >> $GITHUB_OUTPUT 
+        
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          
+      - name: Run unit tests
+        run: ./gradlew clean test --no-daemon
+
+  build-and-push:
+    needs: build-test
+    runs-on: ubuntu-latest
+    environment: main
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_ACCESS_TOKEN }}
+
+      - name: Build image
+        run: |
+          TAG=${{ needs.build-test.outputs.sha }}
+          docker build -t $IMAGE:$TAG .
+          docker tag $IMAGE:$TAG $IMAGE:lrs-management
+
+      - name: Push image
+        run: |
+          TAG=${{ needs.build-test.outputs.sha }}
+          docker push $IMAGE:$TAG
+          docker push $IMAGE:lrs-management
+
+  deploy:
+    needs: build-and-push
+    runs-on: self-hosted
+    environment: main
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Debug workspace
+        run: |
+          pwd
+          ls -R
+
+      - name: Run local deploy script
+        working-directory: ${{ github.workspace }}
+        run: bash "./SERVER/deploy-payment.sh" ${{ needs.build-test.outputs.sha }}
