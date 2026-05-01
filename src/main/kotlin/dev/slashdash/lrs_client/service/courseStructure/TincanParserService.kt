@@ -13,7 +13,7 @@ import javax.xml.parsers.DocumentBuilderFactory
 class TincanParserService {
   private val docBuilder = DocumentBuilderFactory.newInstance().newDocumentBuilder()
 
-  fun extractModuleInfo(destDir: File, courseId: Long): XapiParsedInfo {
+  fun extractModuleInfo(destDir: File): XapiParsedInfo {
     val activities = mutableListOf<CourseModule>()
 
     val activityNodes = getActivityNodes(destDir)
@@ -51,7 +51,7 @@ class TincanParserService {
     return XapiParsedInfo(activities, xapiCourseId)
   }
 
-  fun extractCourseStructure(destDir: File, courseId: Long): List<XapiModuleDTO> {
+  fun extractCourseStructure(destDir: File): List<XapiModuleDTO> {
     val activities = mutableListOf<XapiModuleDTO>()
 
     val activityNodes = getActivityNodes(destDir)
