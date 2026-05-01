@@ -138,7 +138,6 @@ class TincanParserService {
 }
 
 enum class ActivityType(val value: String) {
-  COURSE("course"),
   MODULE("module"),
   SECTION("section")
   ;

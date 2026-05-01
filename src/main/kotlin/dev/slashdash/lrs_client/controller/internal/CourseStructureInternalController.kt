@@ -74,7 +74,7 @@ class CourseStructureInternalController(
     @PathVariable id: Long,
   ): ResponseDTO<List<XapiModuleDTO>> {
     val courseDir: File = Path.of(articulateRootFolder, id.toString()).toFile()
-    val tree = tincanParserService.extractCourseStructure(courseDir, id)
+    val tree = tincanParserService.extractCourseStructure(courseDir)
     return ResponseDTO.ok(tree)
   }
 }
