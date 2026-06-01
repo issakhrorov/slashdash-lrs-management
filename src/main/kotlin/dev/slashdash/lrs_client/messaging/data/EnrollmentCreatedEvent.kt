@@ -1,8 +1,6 @@
 package dev.slashdash.lrs_client.messaging.data
 
-import dev.slashdash.lrs_client.external.dto.request.CourseModuleDTO
-import java.time.LocalDateTime
-import java.time.OffsetDateTime
+import dev.slashdash.lrs_client.integration.dto.request.CourseModuleDTO
 import java.util.UUID
 
 data class EnrollmentCreatedEvent(

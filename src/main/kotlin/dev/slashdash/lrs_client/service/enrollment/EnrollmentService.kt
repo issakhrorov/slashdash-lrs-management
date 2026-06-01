@@ -1,17 +1,17 @@
 package dev.slashdash.lrs_client.service.enrollment
 
 import dev.slashdash.lrs_client.dto.enrollment.EnrollmentResultDTO
-import dev.slashdash.lrs_client.exception.CustomConflictException
-import dev.slashdash.lrs_client.exception.CustomEntryNotFoundException
-import dev.slashdash.lrs_client.exception.LoggedError
-import dev.slashdash.lrs_client.external.dto.request.CourseModuleDTO
+import dev.slashdash.lrs_client.infrastructure.exception.CustomConflictException
+import dev.slashdash.lrs_client.infrastructure.exception.CustomEntryNotFoundException
+import dev.slashdash.lrs_client.infrastructure.exception.LoggedError
+import dev.slashdash.lrs_client.integration.dto.request.CourseModuleDTO
 import dev.slashdash.lrs_client.messaging.outbox.EnrollmentOutboxService
-import dev.slashdash.lrs_client.model.enrollment.Enrollment
+import dev.slashdash.lrs_client.domain.enrollment.Enrollment
 import dev.slashdash.lrs_client.repo.enrollment.EnrollmentRepo
 import dev.slashdash.lrs_client.service.course.ICourseService
 import dev.slashdash.lrs_client.service.courseStructure.module.ICourseModuleService
 import dev.slashdash.lrs_client.service.user.IUserService
-import dev.slashdash.lrs_client.util.XapiCourseUtils
+import dev.slashdash.lrs_client.infrastructure.util.XapiCourseUtils
 import org.springframework.dao.DataIntegrityViolationException
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional

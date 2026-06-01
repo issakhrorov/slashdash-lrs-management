@@ -1,0 +1,93 @@
+server:
+  port: ${SERVER_PORT:8080}
+  tomcat:
+    mbeanregistry:
+      enabled: true
+
+api:
+  path: management/api/v1
+
+spring:
+  application:
+    name: management-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/management_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:10}
+      minimum-idle: ${DB_POOL_MIN:2}
+      idle-timeout: 30000
+      connection-timeout: 2000
+      max-lifetime: 1800000
+  rabbitmq:
+    host: ${RABBIT_HOST:localhost}
+    port: ${RABBIT_PORT:5672}
+    username: ${RABBIT_USER:guest}
+    password: ${RABBIT_PASS:guest}
+    publisher-confirm-type: correlated
+    publisher-returns: true
+  flyway:
+    baseline-on-migrate: true
+    baseline-version: 0
+    locations: classpath:db/migration
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  cloud:
+    openfeign:
+      client:
+        config:
+          default:
+            connectTimeout: ${FEIGN_CONNECT_TIMEOUT:2000}
+            readTimeout: ${FEIGN_READ_TIMEOUT:5000}
+
+logging:
+  level:
+    feign:
+      Logger: DEBUG
+
+lrs:
+  jwt:
+    secret: ${LRS_JWT_SECRET:change-me-in-production-very-long-secret-key}
+    issuer: ${LRS_JWT_ISSUER:lrs-management}
+  xapi:
+    enrollmentTokenSeconds: ${LRS_XAPI_ENROLLMENT_TOKEN_SECONDS:157680000}
+
+services:
+  lrs:
+    name: lrs-service
+    url: ${LRS_SERVICE_URL:http://lrs-service:8080/lrs/api/v1/internal}
+    host: ${LRS_XAPI_HOST:http://lrs-service:8080}
+
+slash:
+  articulate:
+    root:
+      folder: ${ARTICULATE_STORAGE_PATH:./data/articulate}
+
+app:
+  outbox:
+    publisher-fixed-delay-ms: ${OUTBOX_DELAY:1000}
+    confirm-timeout-seconds: 5
+    in-flight-timeout-seconds: 30
+    retry:
+      initial-delay-seconds: 5
+      max-delay-seconds: 300
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics,threaddump,heapdump
+  endpoint:
+    health:
+      show-details: when_authorized
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        jvm.gc.pause: true

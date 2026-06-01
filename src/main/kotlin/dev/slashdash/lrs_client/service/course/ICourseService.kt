@@ -1,8 +1,8 @@
 package dev.slashdash.lrs_client.service.course
 
 import dev.slashdash.lrs_client.dto.course.CourseCreateDTO
-import dev.slashdash.lrs_client.model.course.Course
-import dev.slashdash.lrs_client.model.courseStructure.CourseModule
+import dev.slashdash.lrs_client.domain.course.Course
+import dev.slashdash.lrs_client.domain.courseStructure.CourseModule
 import org.springframework.web.multipart.MultipartFile
 
 interface ICourseService {

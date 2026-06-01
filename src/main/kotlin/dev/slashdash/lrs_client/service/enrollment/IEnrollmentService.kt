@@ -1,7 +1,7 @@
 package dev.slashdash.lrs_client.service.enrollment
 
 import dev.slashdash.lrs_client.dto.enrollment.EnrollmentResultDTO
-import dev.slashdash.lrs_client.model.enrollment.Enrollment
+import dev.slashdash.lrs_client.domain.enrollment.Enrollment
 import java.util.UUID
 
 interface IEnrollmentService {

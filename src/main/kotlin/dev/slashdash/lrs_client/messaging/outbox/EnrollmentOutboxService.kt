@@ -1,7 +1,7 @@
 package dev.slashdash.lrs_client.messaging.outbox
 
 import com.fasterxml.jackson.databind.ObjectMapper
-import dev.slashdash.lrs_client.external.dto.request.CourseModuleDTO
+import dev.slashdash.lrs_client.integration.dto.request.CourseModuleDTO
 import dev.slashdash.lrs_client.messaging.data.EnrollmentCreatedEvent
 import dev.slashdash.lrs_client.messaging.data.EnrollmentCreatedMessaging
 import java.util.UUID

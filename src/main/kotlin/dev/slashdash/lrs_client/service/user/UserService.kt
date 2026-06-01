@@ -1,9 +1,9 @@
 package dev.slashdash.lrs_client.service.user
 
-import dev.slashdash.lrs_client.exception.CustomConflictException
-import dev.slashdash.lrs_client.exception.CustomEntryNotFoundException
-import dev.slashdash.lrs_client.exception.LoggedError
-import dev.slashdash.lrs_client.model.user.User
+import dev.slashdash.lrs_client.infrastructure.exception.CustomConflictException
+import dev.slashdash.lrs_client.infrastructure.exception.CustomEntryNotFoundException
+import dev.slashdash.lrs_client.infrastructure.exception.LoggedError
+import dev.slashdash.lrs_client.domain.user.User
 import dev.slashdash.lrs_client.repo.user.UserRepo
 import org.springframework.data.repository.findByIdOrNull
 import org.springframework.stereotype.Service

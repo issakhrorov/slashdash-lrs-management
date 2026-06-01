@@ -1,8 +1,9 @@
 package dev.slashdash.lrs_client.external.service
 
 import dev.slashdash.lrs_client.dto.common.ResponseDTO
-import dev.slashdash.lrs_client.external.client.LrsServiceClient
-import dev.slashdash.lrs_client.external.dto.LrsClientInfoDTO
+import dev.slashdash.lrs_client.integration.client.LrsServiceClient
+import dev.slashdash.lrs_client.integration.dto.LrsClientInfoDTO
+import dev.slashdash.lrs_client.integration.service.LrsService
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 import org.mockito.Mockito.mock

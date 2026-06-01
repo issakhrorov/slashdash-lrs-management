@@ -1,6 +1,6 @@
 package dev.slashdash.lrs_client.dto.enrollment
 
-import dev.slashdash.lrs_client.model.enrollment.Enrollment
+import dev.slashdash.lrs_client.domain.enrollment.Enrollment
 
 data class EnrollmentCreateDTO(
   var course_id: Long,

@@ -1,11 +1,11 @@
 package dev.slashdash.lrs_client.service.enrollment
 
-import dev.slashdash.lrs_client.exception.CustomConflictException
-import dev.slashdash.lrs_client.exception.LoggedError
-import dev.slashdash.lrs_client.external.service.LrsService
-import dev.slashdash.lrs_client.model.enrollment.Enrollment
+import dev.slashdash.lrs_client.infrastructure.exception.CustomConflictException
+import dev.slashdash.lrs_client.infrastructure.exception.LoggedError
+import dev.slashdash.lrs_client.integration.service.LrsService
+import dev.slashdash.lrs_client.domain.enrollment.Enrollment
 import dev.slashdash.lrs_client.repo.enrollment.EnrollmentRepo
-import dev.slashdash.lrs_client.security.JwtService
+import dev.slashdash.lrs_client.infrastructure.security.JwtService
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional

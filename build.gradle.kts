@@ -68,6 +68,8 @@ dependencies {
   implementation("com.auth0:java-jwt:4.5.0")
   implementation("org.flywaydb:flyway-core")
   implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
+  implementation("io.micrometer:micrometer-tracing-bridge-otel")
+  implementation("io.opentelemetry:opentelemetry-exporter-otlp")
   runtimeOnly("io.micrometer:micrometer-registry-prometheus")
   runtimeOnly("org.flywaydb:flyway-database-postgresql")
   runtimeOnly("org.postgresql:postgresql")

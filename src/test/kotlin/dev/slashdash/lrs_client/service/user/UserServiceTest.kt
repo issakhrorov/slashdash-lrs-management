@@ -1,8 +1,8 @@
 package dev.slashdash.lrs_client.service.user
 
-import dev.slashdash.lrs_client.exception.CustomConflictException
-import dev.slashdash.lrs_client.exception.CustomEntryNotFoundException
-import dev.slashdash.lrs_client.model.user.User
+import dev.slashdash.lrs_client.infrastructure.exception.CustomConflictException
+import dev.slashdash.lrs_client.infrastructure.exception.CustomEntryNotFoundException
+import dev.slashdash.lrs_client.domain.user.User
 import dev.slashdash.lrs_client.repo.user.UserRepo
 import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.api.Assertions.assertThatThrownBy

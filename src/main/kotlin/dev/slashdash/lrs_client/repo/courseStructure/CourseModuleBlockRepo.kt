@@ -1,6 +1,6 @@
 package dev.slashdash.lrs_client.repo.courseStructure
 
-import dev.slashdash.lrs_client.model.courseStructure.CourseModuleBlock
+import dev.slashdash.lrs_client.domain.courseStructure.CourseModuleBlock
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.stereotype.Repository
 

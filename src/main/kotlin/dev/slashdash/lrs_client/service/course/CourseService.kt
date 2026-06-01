@@ -1,17 +1,17 @@
 package dev.slashdash.lrs_client.service.course
 
-import dev.slashdash.lrs_client.constant.XapiConstants.BLOCK_TYPE_SLIDE
-import dev.slashdash.lrs_client.constant.XapiConstants.BLOCK_TYPE_STORYLINE
+import dev.slashdash.lrs_client.infrastructure.constant.XapiConstants.BLOCK_TYPE_SLIDE
+import dev.slashdash.lrs_client.infrastructure.constant.XapiConstants.BLOCK_TYPE_STORYLINE
 import dev.slashdash.lrs_client.dto.block.BlockDto
 import dev.slashdash.lrs_client.dto.block.LessonDto
 import dev.slashdash.lrs_client.dto.block.ParseResponse
 import dev.slashdash.lrs_client.dto.course.CourseCreateDTO
-import dev.slashdash.lrs_client.exception.CustomBadRequestException
-import dev.slashdash.lrs_client.exception.CustomConflictException
-import dev.slashdash.lrs_client.exception.CustomEntryNotFoundException
-import dev.slashdash.lrs_client.exception.LoggedError
-import dev.slashdash.lrs_client.model.course.Course
-import dev.slashdash.lrs_client.model.courseStructure.CourseModule
+import dev.slashdash.lrs_client.infrastructure.exception.CustomBadRequestException
+import dev.slashdash.lrs_client.infrastructure.exception.CustomConflictException
+import dev.slashdash.lrs_client.infrastructure.exception.CustomEntryNotFoundException
+import dev.slashdash.lrs_client.infrastructure.exception.LoggedError
+import dev.slashdash.lrs_client.domain.course.Course
+import dev.slashdash.lrs_client.domain.courseStructure.CourseModule
 import dev.slashdash.lrs_client.repo.course.CourseRepo
 import dev.slashdash.lrs_client.service.courseStructure.block.ICourseModuleBlockService
 import dev.slashdash.lrs_client.service.courseStructure.module.CourseModuleFacade

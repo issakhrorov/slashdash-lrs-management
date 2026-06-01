@@ -1,6 +1,6 @@
 package dev.slashdash.lrs_client.repo.enrollment
 
-import dev.slashdash.lrs_client.model.enrollment.Enrollment
+import dev.slashdash.lrs_client.domain.enrollment.Enrollment
 import org.springframework.data.jpa.repository.JpaRepository
 import org.springframework.data.jpa.repository.Query
 import org.springframework.stereotype.Repository

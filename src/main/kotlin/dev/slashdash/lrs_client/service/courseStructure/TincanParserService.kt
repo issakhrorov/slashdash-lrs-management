@@ -1,8 +1,8 @@
 package dev.slashdash.lrs_client.service.courseStructure
 
-import dev.slashdash.lrs_client.exception.CustomBadRequestException
-import dev.slashdash.lrs_client.exception.LoggedError
-import dev.slashdash.lrs_client.model.courseStructure.CourseModule
+import dev.slashdash.lrs_client.infrastructure.exception.CustomBadRequestException
+import dev.slashdash.lrs_client.infrastructure.exception.LoggedError
+import dev.slashdash.lrs_client.domain.courseStructure.CourseModule
 import org.springframework.stereotype.Service
 import org.w3c.dom.Element
 import org.w3c.dom.NodeList

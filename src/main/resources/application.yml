@@ -4,3 +4,13 @@ server:
 spring:
   profiles:
     active: dev
+
+logging:
+  level:
+    root: INFO
+    # Отключаем спам интроспектора, который мы видели в ваших прошлых логах
+    org.springframework.web.servlet.handler.HandlerMappingIntrospector: WARN
+    # Заглушаем детальный лог внутренних шагов Tomcat
+    org.apache.catalina: WARN
+    # Логи вашей бизнес-логики (выставьте ваш корневой пакет)
+    dev.slashdash: INFO 

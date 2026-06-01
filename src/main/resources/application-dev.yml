@@ -1,5 +1,8 @@
 server:
   port: 8082
+  tomcat:
+    mbeanregistry:
+      enabled: true
 api:
   path: management/api/v1
 
@@ -21,7 +24,7 @@ spring:
     locations: classpath:db/migration
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: none
     open-in-view: false
   cloud:
     openfeign:
@@ -30,7 +33,10 @@ spring:
           default:
             connectTimeout: 2000
             readTimeout: 5000
-
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
 # Feign
 logging:
   level:
@@ -49,8 +55,7 @@ lrs:
 services:
   lrs:
     name: lrs-service
-    host: http://localhost:8083
-    path: /lrs/api/v1/internal
+    url: http://localhost:8083/lrs/api/v1/internal
 
 slash:
   articulate:
@@ -67,14 +72,25 @@ app:
       max-delay-seconds: 300
 
 management:
+  otlp:
+    tracing:
+      endpoint: http://alloy:4320/v1/traces
+  tracing:
+    sampling:
+      probability: 1.0
   endpoints:
     web:
       exposure:
-        include: health,info,prometheus,metrics
+        include: health,info,prometheus,metrics,threaddump,heapdump
   endpoint:
     health:
+      show-details: when_authorized
       probes:
         enabled: true
   metrics:
     tags:
-      application: management-service
+      application: ${spring.application.name}
+    distribution:
+      percentiles-histogram:
+        jvm.gc.pause: true
+

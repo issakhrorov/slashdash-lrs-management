@@ -3,8 +3,8 @@ package dev.slashdash.lrs_client.controller.internal
 import dev.slashdash.lrs_client.dto.common.ResponseDTO
 import dev.slashdash.lrs_client.dto.enrollment.EnrollmentInfoDTO
 import dev.slashdash.lrs_client.dto.user.UserInfoDTO
-import dev.slashdash.lrs_client.exception.CustomEntryNotFoundException
-import dev.slashdash.lrs_client.exception.LoggedError
+import dev.slashdash.lrs_client.infrastructure.exception.CustomEntryNotFoundException
+import dev.slashdash.lrs_client.infrastructure.exception.LoggedError
 import dev.slashdash.lrs_client.service.enrollment.IEnrollmentService
 import dev.slashdash.lrs_client.service.user.IUserService
 import org.springframework.web.bind.annotation.GetMapping

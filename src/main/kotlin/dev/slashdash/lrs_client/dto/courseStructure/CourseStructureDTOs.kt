@@ -1,7 +1,6 @@
 package dev.slashdash.lrs_client.dto.courseStructure
 
-import dev.slashdash.lrs_client.model.courseStructure.CourseModule
-import dev.slashdash.lrs_client.model.courseStructure.CourseModuleBlock
+import dev.slashdash.lrs_client.domain.courseStructure.CourseModule
 import java.math.BigDecimal
 
 data class CourseModuleDTO(

@@ -1,6 +1,6 @@
 package dev.slashdash.lrs_client.service.user
 
-import dev.slashdash.lrs_client.model.user.User
+import dev.slashdash.lrs_client.domain.user.User
 
 interface IUserService {
   fun getById(id: Long): User?

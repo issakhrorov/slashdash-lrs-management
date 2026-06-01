@@ -1,11 +1,11 @@
 package dev.slashdash.lrs_client.model
 
 import dev.slashdash.lrs_client.messaging.outbox.OutboxEvent
-import dev.slashdash.lrs_client.model.course.Course
-import dev.slashdash.lrs_client.model.courseStructure.CourseModule
-import dev.slashdash.lrs_client.model.courseStructure.CourseModuleBlock
-import dev.slashdash.lrs_client.model.enrollment.Enrollment
-import dev.slashdash.lrs_client.model.user.User
+import dev.slashdash.lrs_client.domain.course.Course
+import dev.slashdash.lrs_client.domain.courseStructure.CourseModule
+import dev.slashdash.lrs_client.domain.courseStructure.CourseModuleBlock
+import dev.slashdash.lrs_client.domain.enrollment.Enrollment
+import dev.slashdash.lrs_client.domain.user.User
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 

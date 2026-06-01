@@ -1,6 +1,6 @@
 package dev.slashdash.lrs_client.dto.course
 
-import dev.slashdash.lrs_client.model.course.Course
+import dev.slashdash.lrs_client.domain.course.Course
 import org.springframework.web.multipart.MultipartFile
 import java.math.BigDecimal
 
